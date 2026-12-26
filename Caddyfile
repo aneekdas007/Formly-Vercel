@@ -1,0 +1,14 @@
+
+:{$PORT:80} {
+    root * /app
+
+    encode zstd gzip
+
+    # Block access to private configuration and project files.
+    @private path /bootstrap.php /config.php /config.example.php /.env /.env.* /.git/* /Dockerfile /Caddyfile /README.md /.dockerignore
+
+    respond @private 404
+
+    # Execute PHP files through FrankenPHP.
+    php_server
+}

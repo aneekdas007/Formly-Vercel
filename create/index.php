@@ -1,5 +1,5 @@
+
 <?php
-session_start();
 $editToken = isset($_GET['edit']) ? htmlspecialchars($_GET['edit'], ENT_QUOTES, 'UTF-8') : '';
 ?>
 <!DOCTYPE html>

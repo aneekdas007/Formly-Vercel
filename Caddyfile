@@ -4,11 +4,19 @@
 
     encode zstd gzip
 
-    # Block access to private configuration and project files.
-    @private path /bootstrap.php /config.php /config.example.php /.env /.env.* /.git/* /Dockerfile /Caddyfile /README.md /.dockerignore
+    # Deny access to hidden files and private project files.
+    @blocked {
+        path /.*
+        path /bootstrap.php
+        path /config.php
+        path /config.example.php
+        path /Dockerfile
+        path /Caddyfile
+        path /README.md
+        path /.dockerignore
+    }
 
-    respond @private 404
+    respond @blocked 404
 
-    # Execute PHP files through FrankenPHP.
     php_server
 }

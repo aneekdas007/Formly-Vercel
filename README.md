@@ -1,158 +1,133 @@
+
 # Formly
 
-**A simple, flexible form builder for creating, sharing, and managing forms.**
-
-[Live Demo](https://formly-woad-xi.vercel.app/) · [Report an Issue](https://github.com/aneekdas007/Formly/issues)
-
----
+A browser-based form builder for creating, sharing, and managing forms.
 
 ## Overview
 
-Formly is a browser-based form builder that lets users create custom forms, share them through a public link, and collect responses.
+Formly allows users to build custom forms, share them through public links, and collect responses. It includes a dynamic form editor, multiple question types, multi-section forms, and quiz functionality with automatic scoring.
 
-It includes a dynamic form editor, multiple question types, support for multi-section forms, and a quiz mode with automatic scoring. Form owners can manage their forms through a separate editing link.
+Form owners can manage their forms through a password-protected editing interface.
 
 ## Features
 
-- **Dynamic Form Builder** — Create and customise forms through an interactive editor.
-- **Multiple Question Types** — Multiple choice, checkboxes, dropdowns, short answers, and paragraphs.
-- **Multi-Section Forms** — Organise questions into separate sections.
-- **Required Questions** — Mark questions that respondents must answer.
-- **Quiz Mode** — Assign points, define correct answers, and calculate scores automatically.
-- **Form Sharing** — Generate separate links for respondents and form owners.
-- **Password-Protected Editing** — Protect form editing access with a password.
-- **Response Management** — Store and view submitted responses.
-- **Response Controls** — Enable or disable further submissions.
+- Dynamic form builder
+- Multiple question types
+- Multi-section forms
+- Required questions
+- Quiz mode with automatic scoring
+- Public form sharing
+- Password-protected editing
+- Response management
+- Controls for accepting or stopping submissions
 
 ## Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| HTML | Page structure |
-| CSS | Styling and layout |
-| JavaScript | Form editor and client-side interactions |
-| PHP | Backend API and server-side logic |
+| HTML, CSS | Structure and styling |
+| JavaScript | Client-side interactions |
+| PHP 8.4 | Backend API |
 | Supabase | Database and persistent storage |
+| FrankenPHP | PHP application runtime |
+| Caddy | Web server |
+| Vercel | Deployment platform |
 
 ## Project Structure
 
 ```text
-Formly/
-│
+Formly-Vercel/
 ├── api.php
-├── config.php
-├── config.example.php
+├── bootstrap.php
+├── Dockerfile
+├── Caddyfile
 ├── index.php
-│
 ├── create/
 │   ├── index.php
 │   ├── main.js
 │   └── style.css
-│
 ├── view/
 │   ├── index.php
 │   └── main.js
-│
-├── .gitignore
 └── README.md
 ```
 
-## Getting Started
+## Local Setup
 
-### Prerequisites
+### Requirements
 
-- PHP 8.0 or later
-- PHP cURL extension enabled
+- PHP 8.4
+- PHP cURL extension
 - A Supabase project
 
-### 1. Clone the repository
+### Run the application
+
+Clone the repository:
 
 ```bash
-git clone https://github.com/aneekdas007/Formly.git
-cd Formly
+git clone https://github.com/aneekdas007/Formly-Vercel.git
+cd Formly-Vercel
 ```
 
-### 2. Configure Supabase
-
-Create a Supabase project and configure the database with the following tables:
-
-**`formly_forms`**
-
-Stores form information, including:
-- Form ID and unique slug
-- Editing token hash
-- Password hash
-- Form title and form data
-- Publishing and response-acceptance settings
-- Creation and update timestamps
-
-**`formly_responses`**
-
-Stores submitted responses, including:
-- Response ID and associated form ID
-- Submitted answers
-- Quiz score and maximum score
-- Feedback
-- Submission timestamp
-
-Enable Row Level Security (RLS) and configure database permissions according to the application's backend access model.
-
-### 3. Configure environment credentials
-
-Create your local `config.php` using `config.example.php` as a reference.
-
-Add your Supabase project URL and **server-side secret key** to the configuration.
-
-> Never expose your Supabase secret key in frontend JavaScript or commit it to GitHub.
-
-### 4. Configure the application URL
-
-Set the application URL in `config.php`:
-
-```php
-define('APP_URL', 'http://localhost:8000');
-```
-
-For deployment, replace this with your deployed application's URL.
-
-### 5. Run locally
-
-Start the PHP development server:
+Configure the environment variables listed below, then start the PHP development server:
 
 ```bash
 php -S localhost:8000
 ```
 
-Open:
+Open `http://localhost:8000`.
 
-```text
-http://localhost:8000
-```
+## Supabase Configuration
 
-## Security
+Formly uses two Supabase tables:
 
-- Supabase credentials are handled by the PHP backend.
-- The Supabase secret key must remain private.
-- Form editing is protected using password-based access.
-- Passwords and editing tokens are stored as hashes.
-- Database access is handled through the backend.
+### `formly_forms`
 
-Use HTTPS in production and keep all private configuration files out of version control.
+Stores form metadata, form data, password hashes, editing-token hashes, publishing status, and response settings.
+
+### `formly_responses`
+
+Stores submitted answers, quiz scores, feedback, and submission timestamps.
+
+Configure the database schema and permissions before deploying.
+
+## Environment Variables
+
+Set the following variables in the deployment platform:
+
+| Variable | Description |
+|---|---|
+| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_SECRET_KEY` | Server-side Supabase secret key |
+| `APP_URL` | Public application URL |
+
+Do not commit credentials or place the Supabase secret key in frontend code.
+
+For local development, these variables can be supplied through your environment or a local `config.php` file. Never commit `config.php`.
 
 ## Deployment
 
-**Live Application:** [Formly](https://formly-woad-xi.vercel.app/)
+The application is configured for container-based deployment using FrankenPHP and Caddy.
 
-Deployment requires a PHP-compatible hosting environment for the backend. Vercel does not provide a built-in PHP runtime, so the PHP files in this repository will not run unchanged on its standard runtime.
+The root-level `Dockerfile` defines the PHP runtime, while `Caddyfile` configures request handling and PHP execution.
 
-Configure the backend hosting and environment variables before treating the application as production-ready.
+For Vercel deployment:
+
+1. Import this repository as a separate Vercel project.
+2. Use the container deployment configuration.
+3. Add the required environment variables in Vercel Project Settings.
+4. Deploy and verify form creation, editing, public viewing, and response submission.
+
+## Security
+
+- Supabase credentials are accessed server-side.
+- Editing access uses token-based authentication.
+- Passwords and editing tokens are stored as hashes.
+- Private configuration files must not be committed.
+- Use HTTPS for production deployments.
 
 ## Author
 
 **Aneek Das**
 
-- GitHub: [@aneekdas007](https://github.com/aneekdas007)
-
----
-
-*Built as a project to explore dynamic web applications, backend development, and database integration.*
+GitHub: [@aneekdas007](https://github.com/aneekdas007)

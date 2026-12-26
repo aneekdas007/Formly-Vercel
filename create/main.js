@@ -4,6 +4,7 @@ var questionTemplate = document.getElementById('questionTemplate');
 var optionTemplate = document.getElementById('optionTemplate');
 var quizMode = document.getElementById('quizMode');
 var activeEdit = false;
+var editToken = new URLSearchParams(window.location.search).get('edit') || '';
 var formSlug = '';
 var viewLink = document.getElementById('viewLink');
 var editLink = document.getElementById('editLink');

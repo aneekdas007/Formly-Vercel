@@ -20,7 +20,6 @@ function showMessage(message, title) {
 function validateForm() {
     var title = document.getElementById('formName');
 
-    // 1. Form title validation
     if (!title.value.trim()) {
         showMessage('Please enter a title for your form.');
         title.focus();
@@ -30,7 +29,6 @@ function validateForm() {
 
     var questions = Array.from(questionsArea.querySelectorAll('.questSec'));
 
-    // 2. At least one question
     if (!questions.length) {
         showMessage('Your form must contain at least one question.');
         document.getElementById('addQuestion').scrollIntoView({
@@ -43,7 +41,6 @@ function validateForm() {
     for (var question of questions) {
         var prompt = question.querySelector('.questionInput');
 
-        // 3. Question title validation
         if (!prompt.value.trim()) {
             showMessage('Every question needs a question title.');
             prompt.focus();
@@ -53,14 +50,12 @@ function validateForm() {
 
         var type = question.querySelector('.questionType').value;
 
-        // 4. Choice question option validation
         if (['multiple_choice', 'checkboxes', 'dropdown'].includes(type)) {
             var options = Array.from(question.querySelectorAll('.optionText'))
                 .filter(function(input) {
                     return input.value.trim() !== '';
                 });
 
-            // Backend requires at least TWO non-empty options.
             if (options.length < 2) {
                 showMessage('Each choice-based question must have at least 2 non-empty options.');
                 question.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -81,7 +76,6 @@ function validateForm() {
         }
     }
 
-    // All validation checks passed.
     return true;
 }
 
@@ -285,7 +279,10 @@ function fillForm(form) {
 async function sendRequest(action, data) {
     var response = await fetch('../api.php?action=' + encodeURIComponent(action), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: Object.assign(
+            { 'Content-Type': 'application/json' },
+            editToken ? { 'X-Formly-Edit-Token': editToken } : {}
+        ),
         body: JSON.stringify(data || {})
     });
 
@@ -326,11 +323,12 @@ async function createForm(password) {
 
     activeEdit = true;
     formSlug = result.slug;
+    editToken = result.edit_token;
 
     showLinks(result);
     showSavedButtons();
 
-    history.replaceState(null, '', '?edit=' + encodeURIComponent(result.edit_link.split('edit=')[1]));
+    history.replaceState(null, '', '?edit=' + encodeURIComponent(editToken));
     statusText.textContent = 'Your form is published. Share the respondent link.';
 }
 
@@ -541,12 +539,10 @@ quizMode.addEventListener('change', updateQuizMode);
 document.getElementById('saveForm').addEventListener('click', function(e) {
     e.preventDefault();
 
-    // Stop immediately if ANY validation fails.
     if (!validateForm()) {
         return;
     }
 
-    // Password popup opens ONLY after every form validation passes.
     showPasswordBox(false);
 });
 

@@ -731,3 +731,196 @@ body { margin: 0; background: #f5f6fa; color: #252735; font-family: Arial, sans-
 
 .messageContent h2 { margin-bottom:12px; font-size:21px; }
 .messageContent p { margin:0 0 20px; line-height:1.5; overflow-wrap:anywhere; }
+
+
+
+
+/* =========================================
+   FORMLY — OCEAN BLUE THEME
+   Applies to both Create and View pages
+========================================= */
+
+:root {
+    --theme: #176B87;
+    --theme-dark: #10566E;
+    --theme-bright: #2F8FCE;
+    --theme-light: #EAF4FA;
+    --theme-border: #C9DFEB;
+}
+
+/* Page background */
+body {
+    background: #F0F6FA;
+    color: #203443;
+}
+
+/* Top navigation */
+.topBar {
+    background: #FFFFFF;
+    border-bottom: 1px solid #D8E6EE;
+}
+
+.brand {
+    color: var(--theme);
+}
+
+.topNote {
+    color: #718797;
+}
+
+/* Form cards and sections */
+.sections {
+    background: #FFFFFF;
+    border: 1px solid #D8E6EE;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(25, 75, 105, 0.04);
+}
+
+.titleSec {
+    border-top: 7px solid var(--theme);
+}
+
+.sectionTitle {
+    border-top: 4px solid #A9CCDE;
+}
+
+/* Active question and section */
+.activeElement {
+    border-left-color: var(--theme-bright);
+}
+
+.questSec:focus-within {
+    border-left-color: var(--theme-bright);
+}
+
+/* Inputs and text areas */
+.headText,
+.descText,
+.questionInput,
+.questionDescription,
+.optionText {
+    color: #203443;
+    border-color: #C7D6E0;
+}
+
+.headText:focus,
+.descText:focus,
+.questionInput:focus,
+.questionDescription:focus,
+.optionText:focus {
+    border-bottom-color: var(--theme-bright);
+}
+
+/* Dropdowns and input fields */
+.questionType,
+.correctText,
+.linkRow input,
+.modalContent input,
+.pwdInput {
+    background: #FFFFFF;
+    border-color: #C7D6E0;
+    color: #203443;
+}
+
+.questionType:focus,
+.correctText:focus,
+.linkRow input:focus,
+.modalContent input:focus,
+.pwdInput:focus {
+    outline: none;
+    border-color: var(--theme-bright);
+}
+
+/* Primary buttons */
+.primaryBtn {
+    background: var(--theme);
+    border-color: var(--theme);
+    color: #FFFFFF;
+}
+
+.primaryBtn:hover {
+    background: var(--theme-dark);
+    border-color: var(--theme-dark);
+}
+
+/* Secondary buttons */
+.secondaryBtn {
+    background: #FFFFFF;
+    color: var(--theme);
+    border-color: var(--theme-border);
+}
+
+.secondaryBtn:hover {
+    background: var(--theme-light);
+    border-color: var(--theme-bright);
+}
+
+/* Add option controls */
+.addOption {
+    color: var(--theme);
+}
+
+.addOption:hover {
+    background: var(--theme-light);
+}
+
+/* Answer key area */
+.answerKeyArea {
+    background: #EFF7FC;
+    border: 1px solid #D8EAF4;
+}
+
+/* Points and helper text */
+.pointsLine,
+.questionBottom,
+.quizBar p,
+.statusText {
+    color: #647D8D;
+}
+
+/* Links area */
+.linksArea {
+    border-color: #D8E6EE;
+}
+
+.createArea .links {
+    border-color: var(--theme-border);
+}
+
+/* Modal */
+.modalContent {
+    border: 1px solid #D8E6EE;
+}
+
+.modalContent input:focus {
+    border-color: var(--theme-bright);
+}
+
+/* Checkbox and radio hover states */
+.checkmark.checkbox:hover,
+.checkmark.radio:hover {
+    background-color: #DCECF5;
+}
+
+/* Selected toggle */
+.toggleArea .selected {
+    background-color: var(--theme);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar-thumb {
+    background: var(--theme);
+}
+
+/* Delete controls retain warning semantics */
+.deleteSection {
+    background: #FFF7F7;
+    border-color: #E8C5C5;
+    color: #A22;
+}
+
+/* Active editor highlight from earlier changes */
+#questionsArea > .is-active {
+    border-left-color: var(--theme-bright);
+    box-shadow: 0 0 0 2px rgba(47, 143, 206, 0.13);
+}
